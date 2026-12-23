@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><title>Shiftwork Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Mono;src:url(mono.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}html{background:#000;scrollbar-gutter:stable}body{background:#000;color:#fff;font:14px/1.5 Mono,ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:clip}.line{font:700 clamp(18px,1.6vw,24px)/1.32 Mono,monospace;min-height:1.32em;margin-top:18px}.go{margin-top:clamp(26px,5vh,48px);padding:10px 16px}.go i{display:block;padding-bottom:5px;font-style:normal}.line,.go{visibility:hidden}
+main{position:relative;height:100vh;height:100svh;min-height:480px;display:grid;place-content:center;justify-items:center;opacity:0;transition:opacity .7s}.out main{opacity:0!important;transition-duration:.45s}.show main{opacity:1}
+.h{position:relative;width:min(90vw,58vw + 60px,1040px)}.h video{display:block;width:100%;height:auto;aspect-ratio:1412/300}
+form{position:absolute;font-size:16px;left:50%;translate:-50%;top:100%;width:min(320px,82vw);margin-top:30px;transition:opacity .45s}label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.f{display:flex;border-bottom:1px solid #fff}input{flex:1;min-width:0;font:inherit;color:#fff;background:none;border:0;border-radius:0;outline:0;padding:12px 0}input::placeholder{color:#a6a6a6;opacity:1}.f:focus-within{box-shadow:0 1px #fff}
+button{all:unset;cursor:pointer;padding:12px 0 12px 18px}button:hover,button:focus-visible{text-decoration:underline;text-underline-offset:.35em}
+#m{min-height:1.5em;margin-top:14px;font-size:14px;text-align:center}.no .f{animation:no .4s}@keyframes no{25%{translate:-7px}50%{translate:6px}75%{translate:-3px}}.wait .f{opacity:.45}
+@media(max-width:900px){body{font-size:13px}.h{width:min(95vw,560px)}.line{min-height:3em;font-size:min(30px,5.25vw)}.go i{font-size:14px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><div class="h" role="group" aria-label="Shiftwork Studio"><video src="logo.mp4" poster="logo.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<form><label for="p">Password</label><div class="f"><input id="p" type="text" placeholder="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Enter</button></div><p id="m" role="status"></p></form></div><p class="line" aria-hidden="true">.</p><p class="go" aria-hidden="true"><i>.</i></p></main>
+<script>
+(()=>{const R="",I="eb2ae998373b0ba9",S="ac5220f6e52df3dfeb7737b3f47b40f4",N=600000,D=document,H=D.documentElement,m=D.getElementById("m"),p=D.getElementById("p"),f=D.forms[0],T="sw-"+S.slice(0,8),hx=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16)),sb=self.crypto&&crypto.subtle;
+let st=null;try{st=localStorage.getItem(T)}catch(e){}
+const lv=D.querySelector("video");if(matchMedia("(prefers-reduced-motion:reduce)").matches){lv.autoplay=false;lv.pause()}else{lv.muted=true;lv.play().catch(()=>{})}
+let body;const raw=()=>body||(body=fetch(R+"f/"+I+".bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{body=null;throw new Error("net")}));raw().catch(()=>{});
+const imp=b=>sb.importKey("raw",b,"AES-GCM",false,["decrypt"]),open=(k,b)=>sb.decrypt({name:"AES-GCM",iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));
+const show=async k=>{const b=await raw(),d=await open(k,b),n=new DataView(d).getUint32(0,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),c={};
+for(const x in j.core){const[o,l,t]=j.core[x];c[x]=URL.createObjectURL(new Blob([new Uint8Array(d,4+n+o,l)],{type:t}))}
+window.__core=c;window.__sw={later:j.later,file:async([i,t])=>{const r=await fetch(R+"f/"+i+".bin");if(!r.ok)throw 0;return URL.createObjectURL(new Blob([await open(k,await r.arrayBuffer())],{type:t}))}};
+const h=j.html.replace(/@@([^@]+)@@/g,(_,x)=>c[x]);return()=>{let L=null;if(!R&&H.classList.contains("show")&&lv.readyState>1){lv.pause();const q=D.createElement("canvas");q.width=lv.videoWidth;q.height=lv.videoHeight;q.getContext("2d").drawImage(lv,0,0);L=[lv.currentTime,q]}window.__lt=L;scrollTo(0,0);D.open();D.write(h);D.close()}};
+const ask=()=>{H.classList.add("show");if(matchMedia("(hover:hover)").matches)p.focus()};
+f.addEventListener("submit",async e=>{e.preventDefault();if(f.classList.contains("wait"))return;const w=p.value.toLowerCase().replace(/[^a-z0-9]/g,"");f.classList.remove("no");if(!w)return;f.classList.add("wait");m.textContent="";p.blur();const sl=setTimeout(()=>{m.textContent="Opening"},1500);
+try{const bits=await sb.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hx(S),iterations:N},await sb.importKey("raw",new TextEncoder().encode(w),"PBKDF2",false,["deriveBits"]),256),go=await show(await imp(bits));
+try{localStorage.setItem(T,[...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,"0")).join(""))}catch(e){}clearTimeout(sl);if(R)H.classList.add("out");else f.style.opacity=0;setTimeout(go,520)}
+catch(e){clearTimeout(sl);if(matchMedia("(hover:hover)").matches)p.focus();f.classList.remove("wait");f.classList.add("no");m.textContent=e.message=="net"?"The connection dropped. Try again.":"Not quite. Try again."}});
+if(!sb){ask();m.textContent="Please open this in an up-to-date browser."}else if(st)imp(hx(st)).then(show).then(g=>g()).catch(ask);else ask()})();
+</script></body></html>
