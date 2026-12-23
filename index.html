@@ -14,7 +14,7 @@ button{all:unset;cursor:pointer;padding:12px 0 12px 18px}button:hover,button:foc
 </style></head><body><main><div class="h" role="group" aria-label="Shiftwork Studio"><video src="logo.mp4" poster="logo.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
 <form><label for="p">Password</label><div class="f"><input id="p" type="text" placeholder="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Enter</button></div><p id="m" role="status"></p></form></div><p class="line" aria-hidden="true">.</p><p class="go" aria-hidden="true"><i>.</i></p></main>
 <script>
-(()=>{const R="",I="eb2ae998373b0ba9",S="ac5220f6e52df3dfeb7737b3f47b40f4",N=600000,D=document,H=D.documentElement,m=D.getElementById("m"),p=D.getElementById("p"),f=D.forms[0],T="sw-"+S.slice(0,8),hx=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16)),sb=self.crypto&&crypto.subtle;
+(()=>{const R="",I="6b58cef05561d697",S="ac5220f6e52df3dfeb7737b3f47b40f4",N=600000,D=document,H=D.documentElement,m=D.getElementById("m"),p=D.getElementById("p"),f=D.forms[0],T="sw-"+S.slice(0,8),hx=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16)),sb=self.crypto&&crypto.subtle;
 let st=null;try{st=localStorage.getItem(T)}catch(e){}
 const lv=D.querySelector("video");if(matchMedia("(prefers-reduced-motion:reduce)").matches){lv.autoplay=false;lv.pause()}else{lv.muted=true;lv.play().catch(()=>{})}
 let body;const raw=()=>body||(body=fetch(R+"f/"+I+".bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{body=null;throw new Error("net")}));raw().catch(()=>{});
